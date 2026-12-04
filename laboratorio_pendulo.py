@@ -15,10 +15,10 @@ import statistics
 import csv
 
 # ==============================================================================
-# VARIABLES Y CONSTANTES GLOBALES
+# VARIABLES Y CONSTANTES GLOBALESSSSX
 # ==============================================================================
 
-# Lista global que almacenará las mediciones como tuplas (L, T)
+# Lista que almacenará las mediciones como tuplas (L, T)
 mediciones = []
 
 # Nombre estándar del archivo CSV para persistencia de datos
@@ -26,7 +26,7 @@ NOMBRE_ARCHIVO_CSV = "datos_pendulo.csv"
 
 
 # ==============================================================================
-# FUNCIONES AUXILIARES DE VALIDACIÓN Y CÁLCULO FÍSICO
+# FUNCIONES AUXILIARES DE VALIDACIÓN Y CÁLCULO FÍSICO <3
 # ==============================================================================
 
 def solicitar_numero_positivo(mensaje):
@@ -86,7 +86,7 @@ def mostrar_menu():
 
 
 # ==============================================================================
-# FUNCIONES DE LAS OPCIONES DEL MENÚ
+# FUNCIONES DE LAS OPCIONES DEL MENÚ (PELICULA INCREIBLE LA AMO LA AMO
 # ==============================================================================
 
 def agregar_medicion():
@@ -99,7 +99,7 @@ def agregar_medicion():
     longitud = solicitar_numero_positivo("Longitud L (m): ")
     periodo = solicitar_numero_positivo("Periodo T (s): ")
 
-    # Se crea una tupla inmutable (L, T) y se añade a la lista global
+    # Se crea una tupla inmutable (L, T) y se añade a la lista
     nueva_medicion = (longitud, periodo)
     mediciones.append(nueva_medicion)
 
@@ -140,7 +140,7 @@ def calcular_g_promedio_incertidumbre():
         print("Error: Se requieren al menos 2 mediciones para calcular la desviacion e incertidumbre.")
         return
 
-    # Lista con el valor de g obtenido en cada medición
+    # Lista con el valor de g :vvvvvvvv
     valores_g = [calcular_gravedad_individual(L, T) for L, T in mediciones]
 
     media_g = statistics.mean(valores_g)
@@ -168,19 +168,19 @@ def ajuste_lineal_t2_vs_l():
         print("Error: Se requieren al menos 2 mediciones para realizar el ajuste lineal.")
         return
 
-    # Variables independiente (x = L) y dependiente (y = T^2)
+    # Variables independiente (x = L) y dependiente (y = T^2) variriririiririri
     valores_x = [L for L, _ in mediciones]
     valores_y = [T ** 2 for _, T in mediciones]
 
     media_x = statistics.mean(valores_x)
     media_y = statistics.mean(valores_y)
 
-    # Cálculo de sumatorias centradas para mínimos cuadrados ordinarios:
+    # Cálculo de suuuuuuuuumatorias centradas para mínimos cuadrados ordinarios:
     # m = sum((x_i - x_prom)*(y_i - y_prom)) / sum((x_i - x_prom)^2)
     numerador = sum((x - media_x) * (y - media_y) for x, y in zip(valores_x, valores_y))
     denominador = sum((x - media_x) ** 2 for x in valores_x)
 
-    # Si todas las longitudes L son iguales, el denominador es cero (recta vertical)
+    # Si todas las longitudes L son iguales, el denominador es cero (la recta vertical)
     if math.isclose(denominador, 0.0, abs_tol=1e-12):
         print("Error: Todas las mediciones tienen la misma longitud L; no se puede calcular la pendiente.")
         return
@@ -188,13 +188,13 @@ def ajuste_lineal_t2_vs_l():
     pendiente_m = numerador / denominador
     intercepto_b = media_y - (pendiente_m * media_x)
 
-    # Formato limpio para el signo del intercepto en la ecuación
+    # intercepto en la ecuación
     signo_b = "+" if intercepto_b >= 0 else "-"
     print(f"Ecuacion ajustada: T^2 = {pendiente_m:.4f} * L {signo_b} {abs(intercepto_b):.4f}")
     print(f"Pendiente (m): {pendiente_m:.4f} s^2/m")
     print(f"Intercepto (b): {intercepto_b:.4f} s^2")
 
-    # Verificar que la pendiente no sea prácticamente cero ni negativa antes de estimar g
+    # Verificar que la pendiente no sea cero ni negativa
     if math.isclose(pendiente_m, 0.0, abs_tol=1e-9):
         print("Aviso: La pendiente es practicamente cero, por lo que no se puede estimar g.")
     elif pendiente_m < 0:
@@ -220,7 +220,7 @@ def detectar_outliers():
     media_g = statistics.mean(valores_g)
     desviacion_g = statistics.stdev(valores_g)
 
-    # Evitar división por cero si todas las mediciones arrojan exactamente el mismo g
+    # Evitar división por cero por mismo g
     if math.isclose(desviacion_g, 0.0, abs_tol=1e-12):
         print("No hay outliers: todos los valores de g son identicos (desviacion = 0).")
         return
@@ -254,7 +254,7 @@ def guardar_datos_csv():
     try:
         with open(NOMBRE_ARCHIVO_CSV, mode="w", newline="", encoding="utf-8") as archivo:
             escritor = csv.writer(archivo)
-            # Escribir encabezados solicitados
+            # escriririririiriirrbirrrrr tengo sueño
             escritor.writerow(["L_m", "T_s"])
             # Escribir cada tupla (L, T) como una fila
             escritor.writerows(mediciones)
@@ -282,7 +282,7 @@ def cargar_datos_csv():
 
             nuevas_mediciones = []
             for num_fila, fila in enumerate(lector, start=2):
-                # Ignorar líneas completamente en blanco al final del archivo
+                # Ignorar líneas en BLANK SPACE TAYLOR TAYLOR
                 if not fila:
                     continue
 
@@ -305,7 +305,7 @@ def cargar_datos_csv():
                 print(f"Error: El archivo '{NOMBRE_ARCHIVO_CSV}' no contiene mediciones validas.")
                 return
 
-            # Reemplazar la lista global de mediciones una vez validado todo el archivo
+            # Reemplazar la lista de mediciones 
             mediciones.clear()
             mediciones.extend(nuevas_mediciones)
 
@@ -320,7 +320,7 @@ def cargar_datos_csv():
 
 
 # ==============================================================================
-# BUCLE PRINCIPAL DE EJECUCIÓN
+# BUCLE PRINCIPAL DE EJECUCIÓN OKOKOKOKOK
 # ==============================================================================
 
 def main():
