@@ -1,6 +1,7 @@
 """
 Proyecto Final: Laboratorio virtual del péndulo simple
-Asignatura: Elementos Computacionales (Segundo semestre de Física)
+Asignatura: Elementos Computacionales 
+Estudiante: Gabriela Rodríguez Amaya
 
 Descripción:
 Programa interactivo en consola que permite registrar mediciones experimentales
